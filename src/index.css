@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Lora", Georgia, serif;
+  --font-hand: "Caveat", cursive;
+
+  --color-ivory: #f8f1e7;
+  --color-paper: #fcf8f0;
+  --color-beige: #e8d9c5;
+  --color-beige-deep: #d9c4aa;
+  --color-walnut: #2c1f19;
+  --color-walnut-deep: #1e1410;
+  --color-ink: #3b2b23;
+  --color-umber: #5e4432;
+  --color-muted-brown: #8c6f56;
+  --color-dusty-rose: #c58f91;
+  --color-deep-rose: #7e4145;
+  --color-wax: #9d5c60;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="switch"],
+  input[type="range"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-deep-rose);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  .dark-surface :focus-visible {
+    outline-color: var(--color-ivory);
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-ink);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  border-radius: 0.25rem;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Subtle cotton-paper grain to unify stationery surfaces without noisy patterns */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.052'/%3E%3C/svg%3E");
+}
+
+/* Aged cotton stationery sheet with perimeter patina and subtle bottom corner curl shadows */
+.paper-sheet-real {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.76' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='0.048'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 42%, #fcf8f0 0%, #f8f0e2 64%, #efe2ce 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 252, 246, 0.85),
+    inset 0 0 34px rgba(132, 102, 76, 0.14),
+    0 18px 34px -18px rgba(59, 43, 35, 0.34),
+    0 3px 8px rgba(59, 43, 35, 0.09);
+}
+
+.paper-sheet-real::before,
+.paper-sheet-real::after {
+  content: "";
+  position: absolute;
+  bottom: 10px;
+  width: 44%;
+  height: 16px;
+  z-index: -1;
+  box-shadow: 0 14px 16px rgba(46, 33, 27, 0.28);
+  pointer-events: none;
+}
+
+.paper-sheet-real::before {
+  left: 14px;
+  transform: rotate(-1.9deg);
+}
+
+.paper-sheet-real::after {
+  right: 14px;
+  transform: rotate(1.9deg);
+}
+
+/* Physical tri-fold paper creases catching light on the ridge and shadow below */
+.paper-fold-crease {
+  height: 18px;
+  background: linear-gradient(
+    to bottom,
+    rgba(116, 88, 64, 0) 0%,
+    rgba(116, 88, 64, 0.09) 46%,
+    rgba(255, 252, 245, 0.72) 51%,
+    rgba(116, 88, 64, 0.05) 60%,
+    rgba(116, 88, 64, 0) 100%
+  );
+}
+
+.stationery-ruled-body {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(140, 111, 86, 0.16) 31px,
+    rgba(140, 111, 86, 0.16) 32px
+  );
+  background-position: 0 0.25rem;
+}
+
+.envelope-perspective {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.shadow-envelope {
+  box-shadow:
+    0 20px 38px -14px rgba(34, 22, 16, 0.38),
+    0 5px 14px -3px rgba(34, 22, 16, 0.18);
+}
+
+.shadow-paper {
+  box-shadow:
+    0 16px 34px -14px rgba(59, 43, 35, 0.26),
+    0 2px 6px rgba(59, 43, 35, 0.1);
+}
+
+.shadow-photo {
+  box-shadow:
+    0 18px 34px -14px rgba(56, 40, 32, 0.26),
+    0 4px 10px -2px rgba(56, 40, 32, 0.12);
+}
+
+.audio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(140, 111, 86, 0.35);
+}
+
+.audio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--color-deep-rose);
+  border: 2px solid var(--color-ivory);
+  box-shadow: 0 1px 3px rgba(46, 33, 27, 0.35);
+}
+
+.audio-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--color-deep-rose);
+  border: 2px solid var(--color-ivory);
+  box-shadow: 0 1px 3px rgba(46, 33, 27, 0.35);
+}
+
+dialog.photo-lightbox::backdrop {
+  background: rgba(28, 19, 15, 0.84);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
